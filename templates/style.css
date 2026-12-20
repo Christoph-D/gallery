@@ -1,5 +1,11 @@
 #lightboxoutercontainer {
+    display: flex;
+    flex-direction: column;
+    /* On tablets, 100vh is the height of the viewport without the browser's
+       toolbar, so the bottom of the lightbox would be cut off. dvh tracks the
+       actually visible height. */
     height: 100vh;
+    height: 100dvh;
 }
 
 #lightboxclose {
@@ -17,7 +23,9 @@
 }
 
 #lightboximagecontainer {
-    height: calc(100% - 30px);
+    /* Use all the space the title leaves, no matter how many lines it takes. */
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -25,6 +33,9 @@
 
 .basicLightbox {
     background: rgba(0, 0, 0, 0.9);
+    /* Overrides the 100vh from basicLightbox.min.css, see above. */
+    height: 100vh;
+    height: 100dvh;
 }
 
 .lightboxarrow {
